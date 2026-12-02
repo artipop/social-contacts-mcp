@@ -42,6 +42,19 @@ cp "$tmp/x/social-contacts/social-contacts" "$bin.new"
 chmod 755 "$bin.new"
 mv -f "$bin.new" "$bin"
 echo "Установлен $("$bin" version): $bin"
+# Agents run the server by its full path; PATH only matters for the CLI.
+case ":$PATH:" in
+  *":$bindir:"*) ;;
+  *)
+    case "${SHELL:-}" in
+      */zsh) rc="~/.zshrc" ;;
+      */bash) rc="~/.bashrc" ;;
+      *) rc="файл настроек вашей оболочки" ;;
+    esac
+    echo "Чтобы вызывать social-contacts в терминале, добавьте $bindir в PATH — строку в $rc:"
+    echo "  export PATH=\"\$HOME/.local/bin:\$PATH\""
+    ;;
+esac
 
 added=""
 if command -v claude >/dev/null; then
