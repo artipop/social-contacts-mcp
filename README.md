@@ -20,39 +20,30 @@ VK — в браузере: `users.search` в API закрыт для серви
 
 ## Установка скилла
 
-Скачайте архив для своей платформы со страницы
-[релизов](https://github.com/artipop/social-contacts-skill/releases):
-`social-contacts-darwin-arm64.tar.gz` (Mac на Apple Silicon),
-`social-contacts-darwin-amd64.tar.gz` (Mac на Intel),
+Вставьте в чат Claude Code или Codex (в терминале или в десктоп-приложении):
+
+```
+Установи скилл social-contacts: на macOS и Linux выполни
+curl -fsSL https://raw.githubusercontent.com/artipop/social-contacts-skill/main/install.sh | sh
+а на Windows в PowerShell
+irm https://raw.githubusercontent.com/artipop/social-contacts-skill/main/install.ps1 | iex
+```
+
+Или выполните нужную команду сами. Установщик берёт архив последнего релиза под
+вашу систему и кладёт папку `social-contacts` (`SKILL.md` и бинарь) в
+`~/.claude/skills/` для Claude Code и в `~/.agents/skills/` для Codex — для тех
+агентов, что есть на компьютере. Скилл появится в новом чате. Повторный запуск
+обновляет скилл. Cursor читает оба этих каталога.
+
+Вручную: скачайте архив со страницы
+[релизов](https://github.com/artipop/social-contacts-skill/releases)
+(`social-contacts-darwin-arm64.tar.gz`, `social-contacts-darwin-amd64.tar.gz`,
 `social-contacts-linux-amd64.tar.gz`, `social-contacts-linux-arm64.tar.gz`,
-`social-contacts-windows-amd64.zip`. В архиве папка `social-contacts` со
-`SKILL.md` и бинарём; её и нужно положить в каталог скиллов агента.
-
-**Claude Code** — для всех проектов в `~/.claude/skills/`, для одного проекта в
-`.claude/skills/` в его корне:
-
-```sh
-mkdir -p ~/.claude/skills
-tar -xzf social-contacts-darwin-arm64.tar.gz -C ~/.claude/skills
-```
-
-**Codex** — для всех проектов в `~/.agents/skills/`, для одного репозитория в
-`.agents/skills/` в его корне:
-
-```sh
-mkdir -p ~/.agents/skills
-tar -xzf social-contacts-darwin-arm64.tar.gz -C ~/.agents/skills
-```
-
-**Cursor** — в `~/.cursor/skills/` или в `.cursor/skills/` проекта. Cursor также
-читает `~/.claude/skills/` и `.agents/skills/`, так что одна копия может
-обслуживать несколько агентов.
-
-На Windows распакуйте zip в тот же каталог (`%USERPROFILE%\.claude\skills` и
-т. п.).
-
-Если macOS не даёт запустить бинарь («не удаётся проверить разработчика»),
-значит, сборка не нотаризована; снимите карантин:
+`social-contacts-windows-amd64.zip`) и распакуйте его в каталог скиллов агента;
+для одного проекта — в `.claude/skills/` или `.agents/skills/` в его корне.
+Скачанный браузером бинарь macOS не запустится («не удаётся проверить
+разработчика»), пока сборка не нотаризована; снимите карантин (у скачанного
+установщиком его нет):
 
 ```sh
 xattr -d com.apple.quarantine ~/.claude/skills/social-contacts/social-contacts
