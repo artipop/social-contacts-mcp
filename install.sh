@@ -1,7 +1,9 @@
 #!/bin/sh
-# Installs the social-contacts skill from the latest release, or updates it:
-# into ~/.claude/skills for Claude Code and ~/.agents/skills for Codex,
-# whichever of the two is on this machine (Claude Code if neither is).
+# Installs social-contacts from the latest release, or updates it: the binary
+# into ~/.local/bin, and its MCP server (`social-contacts mcp`) into Claude Code
+# and Codex, whichever of the two is on this machine. A skill folder an older
+# version of this script put into ~/.claude/skills or ~/.agents/skills is
+# removed: the server brings the skill itself.
 #
 #   curl -fsSL https://raw.githubusercontent.com/artipop/social-contacts-skill/main/install.sh | sh
 set -eu
@@ -17,20 +19,51 @@ case "$(uname -m)" in
   *) echo "Архитектура $(uname -m) не поддерживается" >&2; exit 1 ;;
 esac
 
+release=https://github.com/artipop/social-contacts-skill/releases/latest/download
+archive="social-contacts-$os-$arch.tar.gz"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-curl -fsSL "https://github.com/artipop/social-contacts-skill/releases/latest/download/social-contacts-$os-$arch.tar.gz" |
-  tar -xz -C "$tmp"
+curl -fsSL -o "$tmp/$archive" "$release/$archive"
+curl -fsSL -o "$tmp/SHA256SUMS" "$release/SHA256SUMS"
+want=$(grep " $archive\$" "$tmp/SHA256SUMS" | cut -d' ' -f1)
+if command -v sha256sum >/dev/null; then
+  got=$(sha256sum "$tmp/$archive" | cut -d' ' -f1)
+else
+  got=$(shasum -a 256 "$tmp/$archive" | cut -d' ' -f1)
+fi
+[ -n "$want" ] && [ "$want" = "$got" ] || { echo "Контрольная сумма $archive не совпала" >&2; exit 1; }
+mkdir "$tmp/x"
+tar -xzf "$tmp/$archive" -C "$tmp/x"
 
-dirs=""
-[ -d "$HOME/.claude" ] && dirs="$HOME/.claude/skills"
-[ -d "$HOME/.codex" ] && dirs="$dirs $HOME/.agents/skills"
-[ -n "$dirs" ] || dirs="$HOME/.claude/skills"
+bindir="$HOME/.local/bin"
+bin="$bindir/social-contacts"
+mkdir -p "$bindir"
+cp "$tmp/x/social-contacts/social-contacts" "$bin.new"
+chmod 755 "$bin.new"
+mv -f "$bin.new" "$bin"
+echo "Установлен $("$bin" version): $bin"
 
-for dir in $dirs; do
-  mkdir -p "$dir"
-  rm -rf "$dir/social-contacts"
-  cp -R "$tmp/social-contacts" "$dir/"
-  echo "Установлен $("$dir/social-contacts/social-contacts" --version): $dir/social-contacts"
+added=""
+if command -v claude >/dev/null; then
+  claude mcp remove --scope user social-contacts >/dev/null 2>&1 || true
+  claude mcp add --scope user social-contacts -- "$bin" mcp >/dev/null
+  added="$added Claude Code"
+fi
+if command -v codex >/dev/null; then
+  codex mcp remove social-contacts >/dev/null 2>&1 || true
+  codex mcp add social-contacts -- "$bin" mcp >/dev/null
+  added="$added${added:+,} Codex"
+fi
+
+for dir in "$HOME/.claude/skills" "$HOME/.agents/skills"; do
+  if grep -qx 'name: social-contacts' "$dir/social-contacts/SKILL.md" 2>/dev/null; then
+    rm -rf "$dir/social-contacts"
+    echo "Убрана старая папка скилла: $dir/social-contacts"
+  fi
 done
-echo "Скилл появится в новом чате агента."
+
+if [ -n "$added" ]; then
+  echo "MCP-сервер social-contacts добавлен в:$added. Он появится в новом чате."
+else
+  echo "Claude Code и Codex не найдены. Подключите сервер в своём агенте: команда «$bin mcp», транспорт stdio."
+fi
