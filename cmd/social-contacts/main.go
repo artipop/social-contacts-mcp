@@ -90,6 +90,8 @@ func (a *app) run(ctx context.Context, args []string) int {
 		return a.vkContacts(ctx, rest)
 	case "vk-search":
 		return a.vkSearch(ctx, rest)
+	case "mcp":
+		return a.serveMCP(ctx, rest)
 	case "version", "--version", "-v":
 		fmt.Fprintln(a.stdout, version)
 		return exitOK
@@ -116,6 +118,7 @@ func (a *app) usage(w io.Writer) {
   vk-contacts <ссылка> | --input F публичные контакты сообществ VK (тот же токен)
   vk-search --input F | --person ФИО
                                    найти людей в поиске людей VK по ФИО, городу и месту работы
+  mcp                              MCP-сервер на stdio: те же сборщики как инструменты
   version                          версия
 
 Вход: одна ссылка или --input FILE (CSV или JSONL, "-" — stdin).
