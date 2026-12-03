@@ -13,11 +13,11 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/artipop/social-contacts-skill/cdp"
-	"github.com/artipop/social-contacts-skill/ig"
-	"github.com/artipop/social-contacts-skill/record"
-	"github.com/artipop/social-contacts-skill/tg"
-	"github.com/artipop/social-contacts-skill/vkweb"
+	"github.com/artipop/social-contacts-mcp/cdp"
+	"github.com/artipop/social-contacts-mcp/ig"
+	"github.com/artipop/social-contacts-mcp/record"
+	"github.com/artipop/social-contacts-mcp/tg"
+	"github.com/artipop/social-contacts-mcp/vkweb"
 )
 
 // fakePage is a tab that answers Telegram's login check and bridge ops from

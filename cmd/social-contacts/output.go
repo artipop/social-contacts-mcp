@@ -13,7 +13,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/artipop/social-contacts-skill/record"
+	"github.com/artipop/social-contacts-mcp/record"
 )
 
 type outputFlags struct {

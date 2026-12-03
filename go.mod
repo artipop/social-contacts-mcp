@@ -1,4 +1,4 @@
-module github.com/artipop/social-contacts-skill
+module github.com/artipop/social-contacts-mcp
 
 go 1.26.5
 

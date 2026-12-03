@@ -7,11 +7,11 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/artipop/social-contacts-skill/browser"
-	"github.com/artipop/social-contacts-skill/cdp"
-	"github.com/artipop/social-contacts-skill/ig"
-	"github.com/artipop/social-contacts-skill/tg"
-	"github.com/artipop/social-contacts-skill/vkweb"
+	"github.com/artipop/social-contacts-mcp/browser"
+	"github.com/artipop/social-contacts-mcp/cdp"
+	"github.com/artipop/social-contacts-mcp/ig"
+	"github.com/artipop/social-contacts-mcp/tg"
+	"github.com/artipop/social-contacts-mcp/vkweb"
 )
 
 // session is the one browser connection a run uses. The browser asks the user

@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/artipop/social-contacts-skill/browser"
+	"github.com/artipop/social-contacts-mcp/browser"
 )
 
 // Page is one tab, driven through a flattened target session. It satisfies
