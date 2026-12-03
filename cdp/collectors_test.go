@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/artipop/social-contacts-skill/tg"
+	"github.com/artipop/social-contacts-mcp/tg"
 )
 
 // The Telegram collector, end to end over this transport: tab lookup, the

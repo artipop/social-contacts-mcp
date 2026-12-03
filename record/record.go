@@ -18,10 +18,10 @@ package record
 import (
 	"strings"
 
-	"github.com/artipop/social-contacts-skill/ig"
-	"github.com/artipop/social-contacts-skill/tg"
-	"github.com/artipop/social-contacts-skill/vk"
-	"github.com/artipop/social-contacts-skill/vkweb"
+	"github.com/artipop/social-contacts-mcp/ig"
+	"github.com/artipop/social-contacts-mcp/tg"
+	"github.com/artipop/social-contacts-mcp/vk"
+	"github.com/artipop/social-contacts-mcp/vkweb"
 )
 
 // Outcome is what a result means, whatever collector produced it.

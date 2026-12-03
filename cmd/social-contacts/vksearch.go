@@ -13,10 +13,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/artipop/social-contacts-skill/cdp"
-	"github.com/artipop/social-contacts-skill/names"
-	"github.com/artipop/social-contacts-skill/record"
-	"github.com/artipop/social-contacts-skill/vkweb"
+	"github.com/artipop/social-contacts-mcp/cdp"
+	"github.com/artipop/social-contacts-mcp/names"
+	"github.com/artipop/social-contacts-mcp/record"
+	"github.com/artipop/social-contacts-mcp/vkweb"
 )
 
 // searchUnit is one person of one input row: what vk-search looks up and

@@ -11,7 +11,7 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/jsonrpc"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/artipop/social-contacts-skill/tg"
+	"github.com/artipop/social-contacts-mcp/tg"
 )
 
 // connectMCP runs the MCP server of h's app in memory and returns the agent's

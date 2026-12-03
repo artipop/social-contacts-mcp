@@ -10,12 +10,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/artipop/social-contacts-skill/cdp"
-	"github.com/artipop/social-contacts-skill/ig"
-	"github.com/artipop/social-contacts-skill/record"
-	"github.com/artipop/social-contacts-skill/tg"
-	"github.com/artipop/social-contacts-skill/vk"
-	"github.com/artipop/social-contacts-skill/vkweb"
+	"github.com/artipop/social-contacts-mcp/cdp"
+	"github.com/artipop/social-contacts-mcp/ig"
+	"github.com/artipop/social-contacts-mcp/record"
+	"github.com/artipop/social-contacts-mcp/tg"
+	"github.com/artipop/social-contacts-mcp/vk"
+	"github.com/artipop/social-contacts-mcp/vkweb"
 )
 
 // envVKToken holds the user's VK access token, envVKServiceToken an app's

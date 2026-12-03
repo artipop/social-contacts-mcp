@@ -13,8 +13,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/artipop/social-contacts-skill/ig"
-	"github.com/artipop/social-contacts-skill/vk"
+	"github.com/artipop/social-contacts-mcp/ig"
+	"github.com/artipop/social-contacts-mcp/vk"
 )
 
 // network is which collector the links are for; it decides which columns hold

@@ -19,7 +19,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/artipop/social-contacts-skill/browser"
+	"github.com/artipop/social-contacts-mcp/browser"
 )
 
 const telegramWebURL = "https://web.telegram.org/k/"

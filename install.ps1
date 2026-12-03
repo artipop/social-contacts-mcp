@@ -4,11 +4,11 @@
 # on this machine. A skill folder an older version of this script put into
 # ~\.claude\skills or ~\.agents\skills is removed: the server brings the skill.
 #
-#   irm https://raw.githubusercontent.com/artipop/social-contacts-skill/main/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/artipop/social-contacts-mcp/main/install.ps1 | iex
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 
-$release = 'https://github.com/artipop/social-contacts-skill/releases/latest/download'
+$release = 'https://github.com/artipop/social-contacts-mcp/releases/latest/download'
 $archive = 'social-contacts-windows-amd64.zip'
 $tmp = Join-Path ([IO.Path]::GetTempPath()) ([Guid]::NewGuid())
 New-Item -ItemType Directory $tmp | Out-Null

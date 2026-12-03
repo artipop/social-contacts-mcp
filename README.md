@@ -23,13 +23,13 @@ VK — в браузере: `users.search` в API закрыт для серви
 macOS и Linux:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/artipop/social-contacts-skill/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/artipop/social-contacts-mcp/main/install.sh | sh
 ```
 
 Windows (PowerShell):
 
 ```powershell
-irm https://raw.githubusercontent.com/artipop/social-contacts-skill/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/artipop/social-contacts-mcp/main/install.ps1 | iex
 ```
 
 Установщик берёт последний релиз под вашу систему, сверяет контрольную сумму,
@@ -64,7 +64,7 @@ codex mcp add social-contacts -- ~/.local/bin/social-contacts mcp
 `codex mcp add … --env VK_ACCESS_TOKEN=… -- …` или поле `env` в JSON.
 
 Бинарь можно скачать и со страницы
-[релизов](https://github.com/artipop/social-contacts-skill/releases)
+[релизов](https://github.com/artipop/social-contacts-mcp/releases)
 (`social-contacts-<система>-<архитектура>`). Скачанный браузером бинарь macOS не
 запустится («не удаётся проверить разработчика»), пока сборка не нотаризована;
 снимите карантин: `xattr -d com.apple.quarantine <путь к social-contacts>`.
@@ -235,9 +235,13 @@ social-contacts vk-search --person ФИО | --input FILE [--out FILE] [--city Г
 
 ## Go-модуль
 
-`github.com/artipop/social-contacts-skill`: пакеты `tg`, `ig`, `vk`, `vkweb`, `names` —
+`github.com/artipop/social-contacts-mcp`: пакеты `tg`, `ig`, `vk`, `vkweb`, `names` —
 сборщики; `browser` — интерфейс вкладки, от которого они зависят; `cdp` —
 подключение к браузеру по DevTools Protocol; `record` — формат JSONL.
+
+Раньше репозиторий назывался `social-contacts-skill`: старые ссылки GitHub
+перенаправляет, а модуль до v0.3.0 включительно импортируется по старому пути
+`github.com/artipop/social-contacts-skill`.
 
 Сборка из исходников (Go 1.26, без cgo):
 

@@ -5,7 +5,7 @@
 # version of this script put into ~/.claude/skills or ~/.agents/skills is
 # removed: the server brings the skill itself.
 #
-#   curl -fsSL https://raw.githubusercontent.com/artipop/social-contacts-skill/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/artipop/social-contacts-mcp/main/install.sh | sh
 set -eu
 
 case "$(uname -s)" in
@@ -19,7 +19,7 @@ case "$(uname -m)" in
   *) echo "Архитектура $(uname -m) не поддерживается" >&2; exit 1 ;;
 esac
 
-release=https://github.com/artipop/social-contacts-skill/releases/latest/download
+release=https://github.com/artipop/social-contacts-mcp/releases/latest/download
 archive="social-contacts-$os-$arch.tar.gz"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT

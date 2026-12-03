@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/artipop/social-contacts-skill/cdp"
-	"github.com/artipop/social-contacts-skill/record"
-	"github.com/artipop/social-contacts-skill/vkweb"
+	"github.com/artipop/social-contacts-mcp/cdp"
+	"github.com/artipop/social-contacts-mcp/record"
+	"github.com/artipop/social-contacts-mcp/vkweb"
 )
 
 // fakeVKWeb answers Search from a table, by person.

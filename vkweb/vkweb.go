@@ -22,8 +22,8 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/artipop/social-contacts-skill/browser"
-	"github.com/artipop/social-contacts-skill/names"
+	"github.com/artipop/social-contacts-mcp/browser"
+	"github.com/artipop/social-contacts-mcp/names"
 )
 
 // SearchURL is the people search page.

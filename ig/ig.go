@@ -23,8 +23,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/artipop/social-contacts-skill/browser"
-	"github.com/artipop/social-contacts-skill/names"
+	"github.com/artipop/social-contacts-mcp/browser"
+	"github.com/artipop/social-contacts-mcp/names"
 )
 
 // Match is one person found among a profile's followers.
