@@ -130,15 +130,28 @@ VK); если заданы обе, берётся токен пользоват�
 
 ### Поддерживаемые браузеры
 
-- **Google Chrome** (каналы stable, beta, dev, canary — флаг `--channel`): адрес
-  отладки берётся из файла `DevToolsActivePort` в профиле Chrome.
-- **Другие браузеры на Chromium 144+**, например Helium: укажите каталог профиля
-  флагом `--user-data-dir` (у Helium на macOS это
-  `~/Library/Application Support/net.imput.helium`; ищите каталог, где после
-  включения отладки появляется файл `DevToolsActivePort`) или адрес отладки флагом
-  `--cdp-url` / переменной `SOCIAL_CONTACTS_CDP_URL` (`ws://…` из
-  `DevToolsActivePort` или `http://127.0.0.1:9222` для браузера, запущенного с
-  `--remote-debugging-port`).
+- **Google Chrome** (каналы stable, beta, dev, canary — флаг `--channel` или
+  переменная `SOCIAL_CONTACTS_CHANNEL`): адрес отладки берётся из файла
+  `DevToolsActivePort` в профиле Chrome.
+- **Helium, Brave, Arc, Edge, Яндекс Браузер, Chromium**: флаг `--browser`
+  (`helium`, `brave`, `arc`, `edge`, `yandex`, `chromium`) или переменная
+  `SOCIAL_CONTACTS_BROWSER`; папка профиля берётся стандартная для macOS,
+  Windows и Linux (Helium на Windows и Arc на Windows и Linux не ищутся).
+  Команда `browsers` печатает найденные на этом компьютере браузеры (JSONL):
+  `id`, канал Chrome, название, папку профиля и `debugging_on` — есть ли в ней
+  `DevToolsActivePort`. В Go то же даёт `cdp.Discover`, а `cdp.Options.Browser`
+  выбирает браузер.
+- **Другой браузер на Chromium 144+** или профиль не в стандартной папке:
+  флаг `--user-data-dir` (переменная `SOCIAL_CONTACTS_USER_DATA_DIR`; ищите
+  каталог, где после включения отладки появляется файл `DevToolsActivePort`) или
+  адрес отладки флагом `--cdp-url` / переменной `SOCIAL_CONTACTS_CDP_URL`
+  (`ws://…` из `DevToolsActivePort` или `http://127.0.0.1:9222` для браузера,
+  запущенного с `--remote-debugging-port`).
+
+Адрес читается из `DevToolsActivePort` при каждом подключении, поэтому после
+перезапуска браузера (порт меняется) ничего настраивать заново не нужно.
+Агенту переменные задаются при подключении сервера:
+`claude mcp add … -e SOCIAL_CONTACTS_BROWSER=helium -- …`.
 
 Проверено вживую: Helium (Chromium 157) на macOS с `--user-data-dir` — «Разрешить»
 подключает, «Запретить» и «Отмена» дают HTTP 403, CLI выходит с кодом 3.
@@ -152,6 +165,7 @@ VK); если заданы обе, берётся токен пользоват�
 
 ```
 social-contacts status [telegram|instagram|vk|vk-web]
+social-contacts browsers
 social-contacts open telegram|instagram|vk
 social-contacts tg-members <ссылка> | --input FILE [--out FILE] [--limit N] [--deep] [--bios]
 social-contacts ig-find <ссылка> --person ФИО | --input FILE [--out FILE] [--surname-first]

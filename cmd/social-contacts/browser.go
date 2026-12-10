@@ -34,16 +34,37 @@ type page interface {
 
 type browserFlags struct {
 	cdpURL      string
+	browser     string
 	userDataDir string
 	channel     string
 }
 
+// The browser is chosen by flags, else by these environment variables, so an
+// agent's MCP configuration can name it once.
+const (
+	envBrowser     = "SOCIAL_CONTACTS_BROWSER"
+	envChannel     = "SOCIAL_CONTACTS_CHANNEL"
+	envUserDataDir = "SOCIAL_CONTACTS_USER_DATA_DIR"
+)
+
 func (b *browserFlags) register(fs *flag.FlagSet, getenv func(string) string) {
 	fs.StringVar(&b.cdpURL, "cdp-url", getenv(cdp.EnvURL),
 		"адрес отладки браузера: ws://… или http://host:port (по умолчанию $"+cdp.EnvURL+")")
-	fs.StringVar(&b.userDataDir, "user-data-dir", "",
-		"каталог профиля Chromium-браузера, в котором лежит DevToolsActivePort")
-	fs.StringVar(&b.channel, "channel", "stable", "канал Chrome: stable, beta, dev, canary")
+	fs.StringVar(&b.browser, "browser", getenv(envBrowser),
+		"браузер: "+strings.Join(cdp.BrowserIDs(), ", ")+"; по умолчанию chrome ($"+envBrowser+"; найденные — команда browsers)")
+	fs.StringVar(&b.userDataDir, "user-data-dir", getenv(envUserDataDir),
+		"каталог профиля Chromium-браузера, в котором лежит DevToolsActivePort ($"+envUserDataDir+")")
+	fs.StringVar(&b.channel, "channel", firstSet(getenv(envChannel), "stable"),
+		"канал Chrome: stable, beta, dev, canary ($"+envChannel+")")
+}
+
+func firstSet(values ...string) string {
+	for _, v := range values {
+		if v = strings.TrimSpace(v); v != "" {
+			return v
+		}
+	}
+	return ""
 }
 
 type cdpSession struct{ *cdp.Browser }
@@ -59,6 +80,7 @@ func (s cdpSession) Page(ctx context.Context, site cdp.Site) (page, error) {
 func connectCDP(ctx context.Context, opts browserFlags, onAwaiting func()) (session, error) {
 	b, err := cdp.Connect(ctx, cdp.Options{
 		URL:                opts.cdpURL,
+		Browser:            opts.browser,
 		UserDataDir:        opts.userDataDir,
 		Channel:            cdp.Channel(opts.channel),
 		OnAwaitingApproval: onAwaiting,

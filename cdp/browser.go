@@ -25,10 +25,14 @@ type Options struct {
 	// SOCIAL_CONTACTS_CDP_URL environment variable is used, then
 	// DevToolsActivePort.
 	URL string
+	// Browser picks which installed Chromium browser to connect to (Chrome,
+	// Helium, Brave…; see BrowserIDs and Discover); Chrome by default.
+	Browser string
 	// Channel picks which installed Chrome to connect to; Stable by default.
+	// Other browsers have none.
 	Channel Channel
-	// UserDataDir overrides the channel's default profile directory, for a
-	// Chromium build or a non-default --user-data-dir.
+	// UserDataDir overrides the browser's default profile directory, for a
+	// browser this package does not know or a non-default --user-data-dir.
 	UserDataDir string
 	// ApprovalTimeout is how long to wait for the user to allow the
 	// connection in Chrome's prompt. Default one minute.

@@ -55,11 +55,16 @@ runs it drives that tab; ask the user not to use it until the command finishes.
 ### Other browsers
 
 By default the command finds Google Chrome's profile (`--channel stable|beta|dev|canary`).
-For another Chromium 144+ browser, pass its profile directory with
-`--user-data-dir` (for Helium on macOS:
-`~/Library/Application Support/net.imput.helium`), or pass the debugging
-address with `--cdp-url` / `SOCIAL_CONTACTS_CDP_URL` (`ws://…` or
+`browsers` lists the Chromium browsers installed on this machine (Chrome by
+channel, Helium, Brave, Arc, Edge, Yandex, Chromium) as JSONL, with
+`debugging_on` when remote debugging was switched on in one. Pick one with
+`--browser <id>` (or `SOCIAL_CONTACTS_BROWSER`); if several have debugging on,
+ask the user which one they are logged in with. For another browser pass its
+profile directory with `--user-data-dir` (`SOCIAL_CONTACTS_USER_DATA_DIR`), or
+the debugging address with `--cdp-url` / `SOCIAL_CONTACTS_CDP_URL` (`ws://…` or
 `http://127.0.0.1:9222` for a browser started with `--remote-debugging-port`).
+The address is read from the profile's `DevToolsActivePort` at every
+connection, so restarting the browser changes nothing.
 
 ## Running a collection
 

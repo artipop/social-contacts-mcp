@@ -425,6 +425,26 @@ func detail(text string) string {
 	return " — " + text
 }
 
+// browsers prints the Chromium browsers found on this machine, one JSON line
+// each.
+func (a *app) browsers(args []string) int {
+	fs := a.flagSet("browsers", `social-contacts browsers
+
+Chromium-браузеры на этом компьютере (по стандартным папкам профилей): id для
+--browser, канал Chrome, название, папка профиля и debugging_on — есть ли в ней
+DevToolsActivePort, то есть включалась ли удалённая отладка. Печатает JSONL.`)
+	if positional, code := a.parse(fs, args); code >= 0 {
+		return code
+	} else if len(positional) > 0 {
+		fs.Usage()
+		return exitUsage
+	}
+	for _, b := range a.discover() {
+		a.printJSON(a.stdout, b)
+	}
+	return exitOK
+}
+
 // statusReport is what status prints.
 type statusReport struct {
 	Browser   *browserStatus `json:"browser,omitempty"`
