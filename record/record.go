@@ -160,6 +160,9 @@ func instagramOutcome(status string, matches int) (Outcome, bool) {
 		return NotFound, true
 	case status == "unsupported_url":
 		return Invalid, true
+	case status == "followers_hidden":
+		// The owner hid the list: looking again shows the same nothing.
+		return Blocked, true
 	case status == "login_required":
 		return NeedsLogin, false
 	case (ig.Result{Status: status}).Blocked():

@@ -183,7 +183,7 @@ Statuses:
 | Found | `ok` | `ok` with matches | `ok` (`vk-contacts`: with contacts) | `ok` |
 | Looked, nobody there | `members_not_found` without error | `ok` with no matches | `not_found` (`vk-contacts`: `ok` with no contacts) | `not_found` |
 | Blocked, retried on the next run | `members_not_found`/`resolve_failed` with `FLOOD_WAIT` | `captcha_or_challenge`, `rate_limited`, `network_error`, `nav_error`, `page_unavailable`, `followers_dialog` | `rate_limited`, `network_error` | `captcha_or_challenge`, `rate_limited`, `network_error`, `nav_error` |
-| Blocked for good: closed | `no_linked_discussion`, `CHANNEL_PRIVATE`, `CHAT_ADMIN_REQUIRED` | | `access_denied` | |
+| Blocked for good: closed | `no_linked_discussion`, `CHANNEL_PRIVATE`, `CHAT_ADMIN_REQUIRED` | `followers_hidden` (the owner hid the list; with matches among the visible followers it stays `ok`) | `access_denied` | |
 | Not collectable | `unsupported_url` (invite links, bots), `is_user`, unknown username | `unsupported_url` | `invalid_url`, `not_a_group` | `invalid_name` (no first name and surname) |
 
 **Blocked is not "not found".** A captcha, a rate limit, a VPN or network

@@ -64,3 +64,30 @@ func TestANetworkFailureNamesTheLikelyCause(t *testing.T) {
 		t.Fatalf("network error = %+v", res)
 	}
 }
+
+// dialogPage shows a followers dialog with the given text.
+type dialogPage struct {
+	statePage
+	dialog string
+}
+
+func (p *dialogPage) EvalExpr(ctx context.Context, expression string, out any) error {
+	if expression == "("+jsDialogText+")()" {
+		*(out.(*string)) = p.dialog
+		return nil
+	}
+	return p.statePage.EvalExpr(ctx, expression, out)
+}
+
+func TestAHiddenFollowersListIsNoticed(t *testing.T) {
+	for text, want := range map[string]string{
+		"подписчики\nтолько anngrinders может видеть всех подписчиков.": "может видеть всех подписчиков",
+		"followers\nonly anngrinders can see all followers.":            "can see all followers",
+		"подписчики\nиван иванов":                                       "",
+	} {
+		s := &Searcher{page: &dialogPage{dialog: text}}
+		if got := s.followersHidden(context.Background()); got != want {
+			t.Errorf("%q: hidden = %q, want %q", text, got, want)
+		}
+	}
+}

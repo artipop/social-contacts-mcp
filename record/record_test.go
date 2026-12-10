@@ -85,6 +85,7 @@ func TestOutcomes(t *testing.T) {
 		{"ok", 1, Found, true},
 		{"ok", 0, NotFound, true},
 		{"unsupported_url", 0, Invalid, true},
+		{"followers_hidden", 0, Blocked, true},
 		{"login_required", 0, NeedsLogin, false},
 		{"captcha_or_challenge", 0, Blocked, false},
 		{"rate_limited", 0, Blocked, false},
