@@ -81,7 +81,10 @@ var (
 		"please wait a few minutes", "подождите несколько минут", "try again later",
 		"повторите попытку позже", "too many requests", "слишком много запросов",
 	}
-	unavailableMarkers = []string{
+	// The followers dialog of a profile whose owner hid the list: only the
+	// people the viewer follows show, so finding nobody says nothing.
+	hiddenFollowersMarkers = []string{"может видеть всех подписчиков", "can see all followers"}
+	unavailableMarkers     = []string{
 		"page isn't available", "page isn’t available", "page not available",
 		"страница недоступна", "this content isn't available", "content isn't available",
 		"sorry, this page", "ссылка устарела", "недоступн",
@@ -189,6 +192,7 @@ func (s *Searcher) Search(ctx context.Context, profileURL string, people []strin
 		}
 		return Result{Profile: profileURL, Status: "followers_dialog", Error: err.Error()}
 	}
+	hidden := s.followersHidden(ctx)
 
 	seen := map[string]Match{}
 	var order []string
@@ -217,7 +221,20 @@ func (s *Searcher) Search(ctx context.Context, profileURL string, people []strin
 			}
 		}
 	}
+	if len(seen) == 0 && hidden != "" {
+		return Result{Profile: profileURL, Status: "followers_hidden",
+			Error: "в окне подписчиков: «" + hidden + "» (владелец скрыл список)"}
+	}
 	return Result{Profile: profileURL, Matches: ordered(seen, order), Status: "ok"}
+}
+
+// followersHidden is the marker of a followers list its owner hid, or "".
+func (s *Searcher) followersHidden(ctx context.Context) string {
+	var text string
+	if err := s.page.EvalExpr(ctx, "("+jsDialogText+")()", &text); err != nil {
+		return ""
+	}
+	return firstMarker(text, hiddenFollowersMarkers)
 }
 
 func ordered(seen map[string]Match, order []string) []Match {

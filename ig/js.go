@@ -55,6 +55,12 @@ const jsClickCandidate = `(index) => {
 // jsFindSearchInput reports whether the dialog's search box is present. That
 // input, rather than the dialog element, is the real signal the modal is ready:
 // the dialog appears before its contents do.
+// jsDialogText is the text of the open dialog (the followers list), lower case.
+const jsDialogText = `() => {
+    const dialog = document.querySelector('div[role="dialog"]');
+    return ((dialog && dialog.innerText) || '').slice(0, 4000).toLowerCase();
+}`
+
 const jsFindSearchInput = `() => {
     const selectors = [
         'div[role="dialog"] input[placeholder*="Search" i]',
