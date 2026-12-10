@@ -147,6 +147,7 @@ type harness struct {
 	vkwebOpts      vkwebOptions
 	env            map[string]string
 	openErr        error
+	flags          browserFlags
 }
 
 func newHarness(t *testing.T) *harness {
@@ -162,9 +163,10 @@ func newHarness(t *testing.T) *harness {
 	h.app = &app{
 		stdin: strings.NewReader(""), stdout: h.stdout, stderr: h.stderr,
 		getenv: func(k string) string { return h.env[k] },
-		connect: func(_ context.Context, _ browserFlags, _ func()) (session, error) {
+		connect: func(_ context.Context, opts browserFlags, _ func()) (session, error) {
 			h.browser.mu.Lock()
 			defer h.browser.mu.Unlock()
+			h.flags = opts
 			h.browser.connects++
 			if h.browser.connErr != nil {
 				return nil, h.browser.connErr
@@ -716,5 +718,47 @@ func TestOpenBringsTheTabForward(t *testing.T) {
 	}
 	if !strings.Contains(h.stdout.String(), `"network":"instagram"`) {
 		t.Errorf("output = %s", h.stdout)
+	}
+}
+
+func TestBrowserChosenByFlagOrEnvironment(t *testing.T) {
+	h := newHarness(t)
+	h.env[envBrowser] = "helium"
+	h.env[envUserDataDir] = "/profiles/helium"
+	if code := h.run(t, "status", "telegram"); code != exitOK {
+		t.Fatalf("exit %d: %s", code, h.stderr)
+	}
+	if h.flags.browser != "helium" || h.flags.userDataDir != "/profiles/helium" || h.flags.channel != "stable" {
+		t.Fatalf("from the environment: %+v", h.flags)
+	}
+
+	h = newHarness(t)
+	h.env[envBrowser] = "helium"
+	h.env[envChannel] = "beta"
+	if code := h.run(t, "status", "telegram", "--browser", "chrome"); code != exitOK {
+		t.Fatalf("exit %d: %s", code, h.stderr)
+	}
+	if h.flags.browser != "chrome" || h.flags.channel != "beta" {
+		t.Fatalf("a flag wins over the environment: %+v", h.flags)
+	}
+}
+
+func TestBrowsersListsWhatIsFound(t *testing.T) {
+	h := newHarness(t)
+	h.app.discover = func() []cdp.Installed {
+		return []cdp.Installed{
+			{ID: cdp.Chrome, Channel: cdp.Stable, Name: "Google Chrome", UserDataDir: "/p/chrome"},
+			{ID: cdp.Helium, Name: "Helium", UserDataDir: "/p/helium", DebuggingOn: true},
+		}
+	}
+	if code := h.run(t, "browsers"); code != exitOK {
+		t.Fatalf("exit %d: %s", code, h.stderr)
+	}
+	got := lines(t, h.stdout.String())
+	if len(got) != 2 || got[1]["id"] != "helium" || got[1]["debugging_on"] != true || got[0]["channel"] != "stable" {
+		t.Fatalf("printed %v", got)
+	}
+	if code := newHarness(t).run(t, "browsers", "extra"); code != exitUsage {
+		t.Fatalf("an argument: exit %d", code)
 	}
 }

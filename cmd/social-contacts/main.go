@@ -18,6 +18,8 @@ import (
 	"os/signal"
 	"syscall"
 	"time"
+
+	"github.com/artipop/social-contacts-mcp/cdp"
 )
 
 // version is set at release build time.
@@ -51,6 +53,7 @@ type app struct {
 	getenv         func(string) string
 
 	connect       func(ctx context.Context, opts browserFlags, onAwaiting func()) (session, error)
+	discover      func() []cdp.Installed
 	openTelegram  func(ctx context.Context, page page, opts tgOptions) (telegramCollector, error)
 	openInstagram func(ctx context.Context, page page, opts igOptions) (instagramSearcher, error)
 	openVKWeb     func(ctx context.Context, page page, opts vkwebOptions) (vkWebSearcher, error)
@@ -63,6 +66,7 @@ func newApp(stdin io.Reader, stdout, stderr io.Writer) *app {
 		stdin: stdin, stdout: stdout, stderr: stderr,
 		getenv:        os.Getenv,
 		connect:       connectCDP,
+		discover:      cdp.Discover,
 		openTelegram:  openTelegram,
 		openInstagram: openInstagram,
 		openVKWeb:     openVKWeb,
@@ -78,6 +82,8 @@ func (a *app) run(ctx context.Context, args []string) int {
 	switch command {
 	case "status":
 		return a.status(ctx, rest)
+	case "browsers":
+		return a.browsers(rest)
 	case "open":
 		return a.open(ctx, rest)
 	case "tg-members":
@@ -110,6 +116,7 @@ func (a *app) usage(w io.Writer) {
 Команды:
   status [telegram|instagram|vk|vk-web]
                                    браузер доступен, вход в Telegram/Instagram/VK выполнен, токен VK задан
+  browsers                         Chromium-браузеры на этом компьютере и включена ли в них отладка
   open telegram|instagram|vk       открыть вкладку, чтобы пользователь вошёл
   tg-members <ссылка> | --input F  участники Telegram-каналов и групп
   ig-find <ссылка> --person ФИО    найти людей среди подписчиков Instagram-профилей
